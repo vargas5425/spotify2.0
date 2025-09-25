@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Artistas - SpotifyClone</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-dark text-light">
+    <div id="nav-placeholder"></div>
+    <div class="container py-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h1 id="tituloGenero">Artistas</h1>
+        <div>
+          <button class="btn btn-success" id="btnAddArtista">
+            Agregar artista
+          </button>
+          <button class="btn btn-primary" id="btnAddAlbum">
+            Agregar album
+          </button>
+          <button class="btn btn-primary" id="btnAddCancion">
+            Agregar canción
+          </button>
+        </div>
+      </div>
+
+      <div id="artistasRow" class="row g-3"></div>
+    </div>
+
+    <!-- Modal artista -->
+    <div class="modal fade" id="modalArtista" tabindex="-1">
+      <div class="modal-dialog">
+        <form id="formArtista" class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Artista</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="artistaId" />
+            <div class="mb-3">
+              <label>Nombre</label>
+              <input class="form-control" id="artistaNombre" required />
+            </div>
+            <div class="mb-3">
+              <label>Géneros (ctrl/shift para seleccionar multiples)</label>
+              <select id="artistaGeneros" class="form-select" multiple></select>
+            </div>
+            <div class="mb-3">
+              <label>Imagen</label>
+              <input class="form-control" type="file" id="artistaImagen" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+              type="button"
+            >
+              Cerrar
+            </button>
+            <button class="btn btn-primary" type="submit">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/artistas.js"></script>
+  </body>
+</html>
